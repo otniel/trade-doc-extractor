@@ -25,3 +25,13 @@ def test_clean_first_try(scripted_llm, good_json):
     llm = scripted_llm([good_json])
     res = extract("<doc>", llm)
     assert res.ok and res.repairs_used == 0 and llm.calls == 1
+
+
+def test_recovers_from_non_object_json(scripted_llm, good_json):
+    # valid JSON that is not an object (a list, null, a bare string) must go
+    # through the repair loop like any other invalid reply, not raise TypeError
+    for reply in (f"[{good_json}]", "null", '"n/a"'):
+        llm = scripted_llm([reply, good_json])
+        res = extract("<doc>", llm)
+        assert res.ok and res.repairs_used == 1
+        assert res.attempts[0].errors[0].startswith("(root): Input should be a valid dictionary")

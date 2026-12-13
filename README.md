@@ -43,7 +43,7 @@ PDF ──> text (PyMuPDF) ──> LLM extract ──> validate ──┬─ ok 
 ```bash
 uv sync                 # or: pip install -r requirements-dev.txt
 cp .env.example .env     # add your ANTHROPIC_API_KEY
-make test                # 25 offline tests, no API calls
+make test                # 27 offline tests, no API calls
 
 make demo                                            # 2 min, no API key needed --
                                                       # scripted repair-loop walkthrough

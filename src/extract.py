@@ -102,7 +102,7 @@ def extract(doc_text: str, llm: LLM, max_repairs: int = 2) -> ExtractionResult:
     for n in range(max_repairs + 1):
         try:
             data = json.loads(_strip_fences(raw))
-            doc = TradeConfirmation(**data)
+            doc = TradeConfirmation.model_validate(data)
         except (json.JSONDecodeError, ValidationError) as exc:
             errs = _format_errors(exc)
             attempts.append(Attempt(n, raw, errs))

@@ -57,7 +57,7 @@ def build_graph(llm: LLM, max_repairs: int = 2):
         n = state.get("repairs_used", 0)
         try:
             data = json.loads(_strip_fences(state["raw"]))
-            doc = TradeConfirmation(**data)
+            doc = TradeConfirmation.model_validate(data)
         except (json.JSONDecodeError, ValidationError) as exc:
             errs = _format_errors(exc)
             return {"document": None, "errors": errs,
